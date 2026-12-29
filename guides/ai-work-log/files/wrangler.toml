@@ -1,0 +1,7 @@
+name = "ai-work-log"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+TIME_ZONE = "Asia/Seoul"
