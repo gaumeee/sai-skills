@@ -12,8 +12,10 @@ secret='sk-[A-Za-z0-9_-]{16,}|[srp]k_(live|test)_[A-Za-z0-9]{10,}|gh[pousr]_[A-Z
 fail=0
 for day in "$(date -v-1d +%F)" "$(date +%F)"; do
   file="$LOG_DIR/$day.md"; mark="$conf/sent-$day"
-  [ -f "$file" ] && [ ! -L "$file" ] && [ -s "$file" ] || continue
-  cp "$file" "$snap" || { fail=1; continue; }   # 확인한 내용과 올리는 내용이 같도록 복사본으로만 일합니다
+  [ -e "$file" ] || continue
+  # 확인한 내용과 올리는 내용이 같도록 복사본으로만 일합니다. 바로가기(링크)는 따라가지 않고 건너뜁니다
+  rm -f "$snap"; cp -P "$file" "$snap" || { fail=1; continue; }
+  [ ! -L "$snap" ] && [ -f "$snap" ] && [ -s "$snap" ] || continue
   sum=$(shasum < "$snap" | cut -d' ' -f1)
   [ "$(cat "$mark" 2>/dev/null)" = "$sum" ] && continue
   grep -Eq -e "$secret" "$snap"; found=$?
