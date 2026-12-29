@@ -1,6 +1,6 @@
 # sai-skills
 
-인스타그램 [@sai.bridge](https://www.instagram.com/sai.bridge/)에서 소개한 Claude Code 스킬 모음입니다. 직접 쓰면서 고쳐 온 스킬을 누구나 쓸 수 있게 다듬어 올립니다.
+인스타그램 [@saibridgepeople](https://www.instagram.com/saibridgepeople/)에서 소개한 Claude Code 스킬 모음입니다. 직접 쓰면서 고쳐 온 스킬을 누구나 쓸 수 있게 다듬어 올립니다.
 
 | 스킬 | 하는 일 |
 |---|---|

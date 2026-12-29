@@ -21,14 +21,14 @@ AI가 읽고 진행하는 문서입니다. [README.md](README.md)의 질문에 �
 
 클로드 코드는 작은 작업에서 기록을 빠뜨릴 때가 있습니다. 파일을 고쳤는데 기록이 없으면 한 번 되돌려 보내는 확인 장치(훅)를 둡니다. 원하지 않으면 건너뜁니다.
 
-1. `files/check.sh`를 `<공유폴더>/work-log/check.sh`로 복사합니다.
+1. `~/.config/ai-work-log/`를 만들어 `chmod 700`을 하고, `files/check.sh`의 `__FOLDER__`를 실제 경로로 바꿔 `~/.config/ai-work-log/check.sh`로 저장합니다. 자동으로 실행되는 파일이라, 여러 AI가 쓰는 공유 폴더에는 두지 않습니다.
 2. `~/.claude/settings.json`의 `hooks`에 아래 `Stop` 항목을 더합니다. 기존 설정과 다른 훅은 그대로 두고, 고친 뒤 JSON 형식이 맞는지 확인합니다.
 
 ```json
 {
   "hooks": {
     "Stop": [
-      { "hooks": [{ "type": "command", "command": "bash '<공유폴더>/work-log/check.sh'" }] }
+      { "hooks": [{ "type": "command", "command": "bash \"$HOME/.config/ai-work-log/check.sh\"" }] }
     ]
   }
 }

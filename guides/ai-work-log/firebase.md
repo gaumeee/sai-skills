@@ -18,12 +18,12 @@ AI가 읽고 진행하는 문서입니다. [folder.md](folder.md)의 1~4단계�
 
 1. `node -v`를 확인하고 없으면 nodejs.org에서 설치하도록 안내합니다. `firebase --version`이 안 되면 `npm install -g firebase-tools`로 설치합니다.
 2. `firebase login`을 실행합니다. 로그인과 허용은 사용자가 브라우저에서 직접 합니다. `firebase projects:list`에 새 프로젝트가 보이는지 확인합니다.
-3. 설정을 저장합니다. 키는 화면에 출력하지 않습니다. 앞의 세 값만 실제 값으로 바꿉니다.
+3. 설정을 저장합니다. 키는 화면에 출력하지 않습니다. `F`, `P`, `I`, `U` 네 값만 실제 값으로 바꿉니다.
 
 ```bash
-umask 077; C=~/.config/ai-work-log; mkdir -p $C
-P=프로젝트ID; I=데이터베이스이름; U=데이터베이스주소
-printf 'PROJECT=%s\nINSTANCE=%s\nDB_URL=%s\nLOG_KEY=%s\nDEVICE=mac-1\nTOOLS="%s:%s"\n' "$P" "$I" "${U%/}" "$(openssl rand -hex 24)" "$(dirname "$(which firebase)")" "$(dirname "$(which node)")" > $C/env
+umask 077; C=~/.config/ai-work-log; mkdir -p $C; chmod 700 $C
+F=공유폴더전체경로; P=프로젝트ID; I=데이터베이스이름; U=데이터베이스주소
+printf 'LOG_DIR="%s/work-log"\nPROJECT=%s\nINSTANCE=%s\nDB_URL=%s\nLOG_KEY=%s\nDEVICE=mac-1\nTOOLS="%s:%s"\n' "$F" "$P" "$I" "${U%/}" "$(openssl rand -hex 24)" "$(dirname "$(which firebase)")" "$(dirname "$(which node)")" > $C/env
 ```
 
 ## 3단계. 보안 규칙
@@ -34,7 +34,7 @@ printf 'PROJECT=%s\nINSTANCE=%s\nDB_URL=%s\nLOG_KEY=%s\nDEVICE=mac-1\nTOOLS="%s:
 
 ## 4단계. 올리고 읽어 보기
 
-1. `files/upload.sh`를 `<공유폴더>/work-log/upload.sh`로 복사하고 `bash`로 실행합니다. “올렸습니다”가 나와야 합니다.
+1. `files/upload.sh`를 `~/.config/ai-work-log/upload.sh`로 복사하고 `bash`로 실행합니다. 자동으로 실행되는 파일이라 공유 폴더에는 두지 않습니다. “올렸습니다”가 나와야 합니다.
 2. 읽히는지 확인합니다. 첫 번째는 기록이 보여야 하고, 두 번째와 세 번째는 `Permission denied`가 나와야 합니다. 다르면 멈추고 고칩니다.
 
 ```bash
@@ -48,7 +48,7 @@ curl -sS -X PUT -d '"test"' "$DB_URL/logs/$LOG_KEY/2000-01-01/test.json"
 
 맥이 켜져 있는 동안 5분마다 `upload.sh`를 실행하도록 등록합니다. 무엇을 등록하는지 알리고 허락을 받습니다.
 
-1. `files/upload.plist`의 `__FOLDER__`를 공유 폴더 경로로, `__CONF__`를 `~/.config/ai-work-log`의 전체 경로로 바꿔 `~/Library/LaunchAgents/ai-work-log.upload.plist`로 저장합니다.
+1. `files/upload.plist`의 `__CONF__`를 `~/.config/ai-work-log`의 전체 경로로 바꿔 `~/Library/LaunchAgents/ai-work-log.upload.plist`로 저장합니다.
 2. `plutil -lint`로 형식을 확인하고 `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/ai-work-log.upload.plist`를 실행합니다.
 3. 작업 기록에 하나를 더하고, 5분 뒤 `~/.config/ai-work-log/upload.log`에 “올렸습니다”가 있는지 확인합니다.
 
@@ -68,6 +68,6 @@ R="$DB_URL/logs/$LOG_KEY.json?orderBy=%22%24key%22&limitToLast=2" T="<정리시�
 ## 그만 쓰거나 키를 바꿀 때
 
 - **키 바꾸기**: `env`의 `LOG_KEY`를 새로 만들고 `sent-*` 파일을 지운 뒤 `upload.sh`와 6단계를 다시 합니다. 파이어베이스 콘솔에서 예전 키 아래의 기록을 지워야 예전 주소로 더는 읽히지 않습니다.
-- **컴퓨터 추가**: `env` 파일을 사용자가 직접 옮기고 `DEVICE`를 `mac-2`처럼, `TOOLS`를 그 컴퓨터에 맞게 바꿉니다.
+- **컴퓨터 추가**: `env` 파일을 사용자가 직접 옮기고 `DEVICE`를 `mac-2`처럼, `LOG_DIR`과 `TOOLS`를 그 컴퓨터에 맞게 바꿉니다.
 - **자동 올리기 끄기**: `launchctl bootout gui/$(id -u)/ai-work-log.upload`를 실행하고 plist 파일을 지웁니다.
 - **모두 지우기**: 파이어베이스 콘솔에서 프로젝트를 삭제합니다. 기록이 사라지니 사용자가 직접 합니다.

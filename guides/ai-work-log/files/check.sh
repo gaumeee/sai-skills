@@ -9,5 +9,5 @@ edit=$(printf '%s\n' "$tools" | grep -E '"name":"(Write|Edit|NotebookEdit)"' | g
 note=$(printf '%s\n' "$tools" | grep -E '"name":"(Write|Edit|Bash)"' | grep -E 'work-log/[^"]*[0-9]{4}-[0-9]{2}-[0-9]{2}|work-log/.*date' | tail -1 | cut -d: -f1)
 [ -z "$edit" ] && exit 0
 [ "${note:-0}" -gt "$edit" ] && exit 0
-echo "파일을 고쳤는데 작업 기록이 없습니다. $(cd "$(dirname "$0")" && pwd)/README.md 형식대로 오늘 날짜 파일 맨 끝에 기록을 덧붙인 뒤 마무리하세요." >&2
+echo "파일을 고쳤는데 작업 기록이 없습니다. __FOLDER__/work-log/README.md 형식대로 오늘 날짜 파일 맨 끝에 기록을 덧붙인 뒤 마무리하세요." >&2
 exit 2
